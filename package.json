@@ -1,0 +1,16 @@
+{
+  "name": "ytmd-no-repeat-shuffle",
+  "version": "1.0.1",
+  "description": "A shuffle that never repeats a song until the whole playlist has played, for the YouTube Music Desktop App on Windows.",
+  "type": "module",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "engines": { "node": ">=20.11" },
+  "os": ["win32"],
+  "scripts": {
+    "test": "node test/test.mjs",
+    "patch-app": "node scripts/install.mjs",
+    "unpatch-app": "node scripts/install.mjs --undo",
+    "check-app": "node scripts/install.mjs --check"
+  }
+}
