@@ -72,6 +72,7 @@ If you use [Claude Code](https://claude.com/claude-code) or another AI assistant
 |---|---|
 | Press **shuffle** (the button, a keyboard shortcut or a remote control) | Shuffle turns on. The next 50 songs are ones you haven't heard yet, in random order. |
 | Press **shuffle** again while it's on | A new random order of the songs you still haven't heard. |
+| Hold **Shift** and click the shuffle button | The playlist that's playing starts over: every song counts as not heard again. A note says *"Starting over: all 1,918 songs are back in."* Other playlists aren't touched. There is no undo. |
 | **Right-click** the shuffle button | Shuffle turns off. A note says *"Shuffle is off."* |
 | **Shuffle play** on a playlist page | The same no-repeat shuffle. If YouTube's first pick is one you've heard, it skips it. |
 | Skip a song | It counts as heard. |

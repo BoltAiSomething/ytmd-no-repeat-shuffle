@@ -45,6 +45,9 @@
     // Shuffle was pressed: the songs you haven't heard, in a new order.
     remix() { this.left = mix(new Set(this.left)); }
 
+    // Start over: every song counts as not heard.
+    restart() { this.left = mix(this.songs); }
+
     // The next songs. queued: ids playing or waiting already.
     next(count, queued) {
       const skip = new Set(queued), out = [];
@@ -72,6 +75,7 @@
 
   let store, player, app;
   let playlist = '', bag = null, song = '', fresh = true, pressed = false, busy = false, told = '';
+  let again = '', over = false;        // the playlist to start over, and whether to say so
   let presses = 0;                     // how often you pressed shuffle
   let starting = false, hold = 0;      // the app is still making its own shuffled queue: wait for it, until this time
   const notBefore = {};
@@ -169,7 +173,7 @@
     busy = true;
     const press = presses;
     try {
-      if (id !== playlist) { playlist = id; bag = load(id); fresh = true; song = ''; }
+      if (id !== playlist) { over = false; playlist = id; bag = load(id); fresh = true; song = ''; }
       const still = () => { const t = now(); return Date.now() >= hold && t.on && (t.id === id || t.id.startsWith('QP')) && t.at >= 0; };
       if (!bag || Date.now() - bag.readAt > FRESH) {
         const songs = await read(id);
@@ -179,6 +183,7 @@
         save();
         if (!still()) return;
       }
+      if (again === id) { again = ''; over = true; song = ''; bag.restart(); save(); }
       let t = now();
       const playing = ids(t.q.items[t.at]), key = playing.join();
       let repeat = false;
@@ -202,8 +207,9 @@
         const current = t.q.items[t.at];
         store.dispatch({ type: 'RESET_SHUFFLE_ITEMS', payload: { currentItem: current, queueItems: [current, ...items] }, shuffleBag: true });
         fresh = presses !== press;                               // pressed again meanwhile: once more
-        if (told !== id + pressed) toast(`Shuffling all ${bag.songs.length.toLocaleString()} songs. ${new Set(bag.left).size.toLocaleString()} you haven't heard yet.`);
-        told = id + pressed;
+        if (over) toast(`Starting over: all ${bag.songs.length.toLocaleString()} songs are back in.`);
+        else if (told !== id + pressed) toast(`Shuffling all ${bag.songs.length.toLocaleString()} songs. ${new Set(bag.left).size.toLocaleString()} you haven't heard yet.`);
+        told = id + pressed; over = false;
         log(`${id}: ${bag.songs.length} songs, ${bag.left.length} to come`);
         // "Shuffle play" on a playlist picks the first song itself. If you've had that one, go on to ours.
         if (repeat && !pressed && player.getCurrentTime() < 20) player.nextVideo();
@@ -248,6 +254,14 @@
       presses++; fresh = true; pressed = true; told = '';
       look();
     };
+    // Shift+click: forget which songs of this playlist you've heard. Also turns shuffle on.
+    document.addEventListener('click', e => {
+      if (!e.shiftKey || !e.target.closest?.('ytmusic-player-bar .shuffle')) return;
+      e.preventDefault(); e.stopPropagation();
+      const s = now(), id = s.id.startsWith('QP') && playlist ? playlist : s.id;
+      if (whole(id)) { again = id; delete notBefore[id]; }
+      queue.shuffle();
+    }, true);
     document.addEventListener('contextmenu', e => {
       if (!e.target.closest?.('ytmusic-player-bar .shuffle')) return;
       e.preventDefault(); e.stopPropagation();

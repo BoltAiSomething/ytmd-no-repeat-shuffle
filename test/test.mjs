@@ -40,6 +40,8 @@ for (const n of [3, 5, 12, 33, 120, 2046]) {
   const again = new Bag(...(b => [b.songs, b.left, b.readAt])(JSON.parse(JSON.stringify(bag))));
   again.remix();                                         // the app was restarted and shuffle pressed again
   check('it remembers after a restart', new Set([...first, ...play(again, 140)]).size === 200);
+  again.restart();
+  check('starting over: every song is back in, once', again.left.length === 200 && new Set(play(again, 200)).size === 200);
   const b = new Bag(list(50)); play(b, 10);
   const before = new Set(b.left);
   b.update([...list(50).slice(5), 'new']);

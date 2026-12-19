@@ -15,7 +15,7 @@ For every playlist, the script keeps:
 
 A song leaves `left` when it starts playing, whether it plays through or you skip it. The queue is always filled from the front of `left`. When `left` is empty, a new round is mixed. Songs that were just playing go in the second half of the new round, so the end of one round and the start of the next don't repeat each other.
 
-Pressing shuffle again re-mixes `left`. You get a new order, but heard songs stay out until the round is over.
+Pressing shuffle again re-mixes `left`. You get a new order, but heard songs stay out until the round is over. Holding Shift while clicking the button starts the playlist over: `left` is filled with every song again.
 
 The bag is kept in the page's `localStorage` under `shuffle-bag:<playlist id>`, so it survives restarts. The playlist is read again after 6 hours, so new songs get in and deleted ones come out.
 
@@ -60,6 +60,7 @@ These were measured in version 2.1.0 of the app while building this, on real pla
 - Playlists of 14, 333 and about 1,900 songs: 13 of 13, 13 of 13 and 35 of 35 skips in a row were all different songs, with none heard before.
 - After closing and reopening the app, none of the next 50 songs had been heard before.
 - Shuffle pressed 4 times in a row, 3 times quickly, and through the remote control: a new order each time, none heard before.
+- Shift+click, with shuffle off and on: every song of the playlist came back in, and another playlist's list didn't change.
 - Turning shuffle off and on, a song ending by itself, and "Shuffle play" on a playlist page all worked.
 - Uninstalling gave back a byte-for-byte identical archive.
 
