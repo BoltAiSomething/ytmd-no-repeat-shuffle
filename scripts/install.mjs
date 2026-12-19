@@ -120,7 +120,9 @@ function main() {
   }
   console.log(how === '--undo' ? 'Done: this is the original app again.' : 'Done: the shuffle is in.');
   if (reopen) {
-    spawn(exe, [], { detached: true, stdio: 'ignore', cwd: path.dirname(exe) }).unref();
+    // Through Explorer, like a double-click. Otherwise the app belongs to whatever ran this script (Claude, for
+    // example), and Windows closes both when that program updates itself.
+    spawn('explorer.exe', [exe], { detached: true, stdio: 'ignore' }).unref();
     console.log('YouTube Music is starting again.');
   }
 }

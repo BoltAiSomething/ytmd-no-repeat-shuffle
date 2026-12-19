@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- The installer reopens YouTube Music on its own, so it no longer closes when the program that ran the installer (an AI assistant, for example) updates itself.
+
 ## 1.1.0 (2026-12-18)
 - New: hold Shift and click the shuffle button to start the playlist over, with every song counted as not heard.
 
